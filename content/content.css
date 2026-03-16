@@ -1,0 +1,87 @@
+/* Highlight colors */
+mark.whl-highlight {
+  border-radius: 2px;
+  padding: 0 1px;
+  cursor: pointer;
+  background-color: transparent;
+}
+
+mark.whl-yellow { background-color: rgba(255, 235, 59, 0.5); }
+mark.whl-green  { background-color: rgba(129, 199, 132, 0.5); }
+mark.whl-blue   { background-color: rgba(100, 181, 246, 0.5); }
+mark.whl-pink   { background-color: rgba(244, 143, 177, 0.5); }
+
+/* Hover effect */
+mark.whl-highlight:hover {
+  outline: 2px solid rgba(0, 0, 0, 0.15);
+}
+
+/* Selection popup menu */
+.whl-menu {
+  position: absolute;
+  z-index: 2147483647;
+  display: flex;
+  gap: 4px;
+  padding: 6px 8px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  animation: whl-fade-in 0.15s ease-out;
+}
+
+@keyframes whl-fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.whl-menu-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: transform 0.1s, border-color 0.1s;
+  padding: 0;
+  outline: none;
+}
+
+.whl-menu-btn:hover {
+  transform: scale(1.2);
+  border-color: rgba(0, 0, 0, 0.3);
+}
+
+.whl-menu-btn.whl-btn-yellow { background-color: #ffeb3b; }
+.whl-menu-btn.whl-btn-green  { background-color: #81c784; }
+.whl-menu-btn.whl-btn-blue   { background-color: #64b5f6; }
+.whl-menu-btn.whl-btn-pink   { background-color: #f48fb1; }
+
+/* Delete button on existing highlight context menu */
+.whl-delete-menu {
+  position: absolute;
+  z-index: 2147483647;
+  padding: 4px;
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  animation: whl-fade-in 0.15s ease-out;
+}
+
+.whl-delete-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 13px;
+  color: #d32f2f;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.whl-delete-btn:hover {
+  background: #ffebee;
+}
