@@ -47,7 +47,8 @@ const HighlightStorage = (() => {
       createdAt: new Date().toISOString(),
       xpath: highlightData.xpath,
       startOffset: highlightData.startOffset,
-      endOffset: highlightData.endOffset
+      endOffset: highlightData.endOffset,
+      endXPath: highlightData.endXPath
     };
 
     highlights.push(record);

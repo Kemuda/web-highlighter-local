@@ -59,22 +59,28 @@ const HighlightEngine = (() => {
     // Get the text node boundaries
     let startContainer = range.startContainer;
     let endContainer = range.endContainer;
+    let startOffset = range.startOffset;
+    let endOffset = range.endOffset;
 
-    // Ensure we're working with text nodes
+    // Ensure we're working with text nodes.
+    // If the container is an element, range.offset is a child-node index, NOT a
+    // character offset — so we must reset the offset after switching to a text node.
     if (startContainer.nodeType !== Node.TEXT_NODE) {
       startContainer = getFirstTextNode(startContainer);
       if (!startContainer) return null;
+      startOffset = 0;
     }
     if (endContainer.nodeType !== Node.TEXT_NODE) {
       endContainer = getLastTextNode(endContainer);
       if (!endContainer) return null;
+      endOffset = endContainer.textContent.length;
     }
 
     return {
       text: text,
       xpath: getXPath(startContainer),
-      startOffset: range.startOffset,
-      endOffset: range.endOffset,
+      startOffset: startOffset,
+      endOffset: endOffset,
       endXPath: getXPath(endContainer)
     };
   }
@@ -175,9 +181,9 @@ const HighlightEngine = (() => {
         acceptNode: node => {
           const nodeRange = document.createRange();
           nodeRange.selectNodeContents(node);
-          // Check if this text node overlaps with our range
-          if (nodeRange.compareBoundaryPoints(Range.END_TO_START, range) >= 0 ||
-              nodeRange.compareBoundaryPoints(Range.START_TO_END, range) <= 0) {
+          // Reject if node ends before range starts, or starts after range ends
+          if (nodeRange.compareBoundaryPoints(Range.END_TO_START, range) <= 0 ||
+              nodeRange.compareBoundaryPoints(Range.START_TO_END, range) >= 0) {
             return NodeFilter.FILTER_REJECT;
           }
           return NodeFilter.FILTER_ACCEPT;
